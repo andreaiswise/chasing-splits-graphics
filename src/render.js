@@ -21,7 +21,7 @@ export const DESIGN = {
   font: "DejaVu Sans Mono",
   heading: { size: 44, color: "#777777", y: 160 },
   data: { size: 48, color: "#303030" },
-  rule: { y: 210, x1: 58, x2: 1940, width: 2, color: "#DADADA" },
+  rule: { y: 210, x1: 58, x2: 1940, width: 2, color: "#ECECEC" },
   firstRowY: 282,
   columns: {
     mi: { x: 58, align: "left", label: "MI" },

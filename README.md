@@ -25,6 +25,7 @@ A second Shortcut lets me redo a graphic on request, from a list of my last five
 ## The design
 
 - Transparent background, 2000 px wide, 120 px taller for each mile
+- A light gray divider under the headings
 - Four columns: mile, pace, elevation change and heart rate, set in DejaVu Sans Mono
 - A mint green bar for each mile. The fastest mile gets the full bar, the slowest gets a quarter, and the rest scale in between.
 - A dash for anything the watch didn't record, like elevation on a treadmill
