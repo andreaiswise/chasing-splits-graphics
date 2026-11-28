@@ -18,9 +18,21 @@ A second Shortcut lets me redo a graphic on request, from a list of my last five
 ## Status
 
 - [x] **Phase 1: Drawing.** Turns a list of splits into a graphic.
-- [ ] **Phase 2: Strava.** Pull real runs from Strava.
-- [ ] **Phase 3: Online.** Run automatically whenever a new run arrives.
+- [x] **Phase 2: Strava.** Reads Strava's per-mile splits and decides which activities count.
+- [ ] **Phase 3: Online.** Runs on Vercel and draws a graphic whenever a new run arrives. *(code written, being set up)*
 - [ ] **Phase 4: Shortcuts.** Save graphics to Photos, plus the "Redo splits" button.
+
+## How the pieces fit
+
+| Piece | What it does |
+| --- | --- |
+| [`src/render.js`](src/render.js) | Draws the graphic from a list of splits |
+| [`src/strava.js`](src/strava.js) | Turns a Strava run into splits; skips non-runs and accidental starts under 5 minutes |
+| [`api/webhook.js`](api/webhook.js) | Strava pings this when a run is uploaded; it draws the graphic in the background |
+| [`api/pending.js`](api/pending.js), [`api/graphic.js`](api/graphic.js) | My iPhone Shortcut collects new graphics here, each exactly once |
+| [`api/runs.js`](api/runs.js), [`api/redo.js`](api/redo.js) | The "Redo splits" button: pick a run, get a fresh graphic |
+
+My Strava login and the graphics are kept in private storage, and every address except Strava's own ping needs a private key, so only I can use it.
 
 ## The design
 
