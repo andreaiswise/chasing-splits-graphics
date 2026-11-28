@@ -1,0 +1,28 @@
+{
+  "name": "chasing-splits-graphics",
+  "version": "0.1.0",
+  "description": "Turns Strava runs into Chasing Splits graphics",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "examples": "node scripts/make-examples.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andreaiswise/chasing-splits-graphics.git"
+  },
+  "author": "Andrea Wise",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/andreaiswise/chasing-splits-graphics/issues"
+  },
+  "homepage": "https://github.com/andreaiswise/chasing-splits-graphics#readme",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "type": "module",
+  "private": true
+}
