@@ -20,7 +20,7 @@ A second Shortcut lets me redo a graphic on request, from a list of my last five
 - [x] **Phase 1: Drawing.** Turns a list of splits into a graphic.
 - [x] **Phase 2: Strava.** Reads Strava's per-mile splits and decides which activities count.
 - [x] **Phase 3: Online.** Runs on Vercel and draws a graphic whenever a new run arrives. Its first live graphic, redrawn from Strava, matched the one I had already posted exactly.
-- [ ] **Phase 4: Shortcuts.** Save graphics to Photos, plus the "Redo splits" button.
+- [x] **Phase 4: Shortcuts.** "Collect Splits" saves new graphics to Photos when I open Substack (plus twice-daily backups), and "Redo Splits" redraws any run on demand.
 
 ## How the pieces fit
 
