@@ -2,7 +2,7 @@
 
 Every post on my Substack, Chasing Splits, follows one run of my training for the 2027 NYC Marathon, and every post opens with that run's splits. This project draws those splits graphics for me.
 
-![Sample splits graphic](examples/sample-run.png)
+![Splits graphic for my Turkey Trot 5K](examples/turkey-trot-5k.png)
 
 ## Where it's headed
 

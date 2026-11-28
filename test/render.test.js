@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { Resvg } from "@resvg/resvg-js";
 import { renderSplitsPng, renderSplitsSvg, barShares, paceToSeconds, imageHeight } from "../src/render.js";
 
-const treadmillRun = [
+// Made-up two-mile sample
+const sample = [
   { mi: "1", pace: "15:00", elev: "-", hr: "150" },
   { mi: "0.4", pace: "15:30", elev: "-", hr: "153" },
 ];
@@ -26,7 +27,7 @@ test("reads paces as seconds", () => {
 });
 
 test("fastest mile gets the full bar, slowest gets a quarter", () => {
-  assert.deepEqual(barShares(treadmillRun), [1, 0.25]);
+  assert.deepEqual(barShares(sample), [1, 0.25]);
 });
 
 test("equal paces all get full bars", () => {
@@ -47,14 +48,14 @@ test("missing values are shown as dashes", () => {
 });
 
 test("image is 2000 wide and grows 120 px per mile", () => {
-  const { width, height } = decode(renderSplitsPng(treadmillRun));
+  const { width, height } = decode(renderSplitsPng(sample));
   assert.equal(width, 2000);
   assert.equal(height, imageHeight(2));
   assert.equal(height, 595);
 });
 
 test("background is see-through", () => {
-  const svg = renderSplitsSvg(treadmillRun);
+  const svg = renderSplitsSvg(sample);
   const pixels = new Resvg(svg, { background: "rgba(0,0,0,0)" }).render().pixels;
   assert.equal(pixels[3], 0, "top-left corner should be fully transparent");
 });
