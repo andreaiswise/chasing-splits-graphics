@@ -82,3 +82,8 @@ test("run list labels stay unique", () => {
   assert.equal(Object.keys(choices)[0], "Sat, Nov 28 · 4.12 mi · 48:37 · Morning Run");
   assert.match(Object.keys(choices)[1], /\(2\)$/);
 });
+
+test("lists declare their text encoding so the · separator shows correctly", async () => {
+  const { json } = await import("../src/server.js");
+  assert.equal(json({}).headers.get("content-type"), "application/json; charset=utf-8");
+});
