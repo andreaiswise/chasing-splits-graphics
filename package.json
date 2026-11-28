@@ -21,8 +21,13 @@
   },
   "homepage": "https://github.com/andreaiswise/chasing-splits-graphics#readme",
   "dependencies": {
-    "@resvg/resvg-js": "^2.6.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.0"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
 }
