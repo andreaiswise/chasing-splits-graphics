@@ -6,7 +6,7 @@ import { hasValidKey, graphicFileName } from "../src/server.js";
 import { GET as connect } from "../api/connect.js";
 import { GET as webhookCheck, POST as webhookPing } from "../api/webhook.js";
 import { GET as graphic } from "../api/graphic.js";
-import { labelsToIds } from "../api/runs.js";
+import { choicesFor } from "../api/runs.js";
 
 const KEY = "test-key-0123456789abcdef";
 
@@ -75,12 +75,13 @@ test("graphic file names include the date and run id", () => {
   assert.equal(graphicFileName(run, { updated: true }), "splits-2026-11-10-123-updated.png");
 });
 
-test("run list labels stay unique", () => {
+test("run list gives each run a unique label and a ready-made redo link", () => {
   const run = { id: 1, name: "Morning Run", start_date_local: "2026-11-28T07:00:00Z", distance: 6630, moving_time: 2917 };
-  const choices = labelsToIds([run, { ...run, id: 2 }]);
-  assert.deepEqual(Object.values(choices), ["1", "2"]);
-  assert.equal(Object.keys(choices)[0], "Sat, Nov 28 · 4.12 mi · 48:37 · Morning Run");
-  assert.match(Object.keys(choices)[1], /\(2\)$/);
+  const choices = choicesFor([run, { ...run, id: 2 }], "https://example.vercel.app", KEY);
+  const [first, second] = Object.keys(choices);
+  assert.equal(first, "Sat, Nov 28 · 4.12 mi · 48:37 · Morning Run");
+  assert.match(second, /\(2\)$/);
+  assert.equal(choices[first], `https://example.vercel.app/api/redo?key=${KEY}&id=1`);
 });
 
 test("lists declare their text encoding so the · separator shows correctly", async () => {
