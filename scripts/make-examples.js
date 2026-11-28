@@ -5,12 +5,12 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { renderSplitsPng } from "../src/render.js";
 
 const examples = {
-  // Turkey Trot 5K (Nov 26, 2026). The last 0.1 uses the official race pace
-  // (9:00) instead of the watch's, which kept running after the finish.
+  // Turkey Trot 5K (Nov 26, 2026), using the official race paces. The watch's
+  // readings were a little off because it kept running after the finish.
   "turkey-trot-5k": [
-    { mi: "1", pace: "11:34", elev: "-54", hr: "158" },
-    { mi: "2", pace: "12:29", elev: "-22", hr: "164" },
-    { mi: "3", pace: "13:33", elev: "83", hr: "165" },
+    { mi: "1", pace: "11:35", elev: "-54", hr: "158" },
+    { mi: "2", pace: "12:21", elev: "-22", hr: "164" },
+    { mi: "3", pace: "13:42", elev: "83", hr: "165" },
     { mi: "0.1", pace: "9:00", elev: "-20", hr: "176" },
   ],
   // Made-up treadmill run: no elevation, so that column shows dashes
