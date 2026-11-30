@@ -1,6 +1,6 @@
 # Chasing Splits Graphics
 
-Every post on my Substack, Chasing Splits, follows one run of my training for the 2027 NYC Marathon, and every post opens with that run's splits. This project draws those splits graphics for me.
+Every post on my Substack, [Chasing Splits](www.chasingsplits.substack.com), follows one run of my training for the 2027 NYC Marathon, and every post opens with that run's splits. This project draws those splits graphics for me.
 
 ![Splits graphic for my Turkey Trot 5K](examples/turkey-trot-5k.png)
 
